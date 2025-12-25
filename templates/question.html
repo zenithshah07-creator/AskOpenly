@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+
+{% block title %}Question{% endblock %}
+
+{% block main %}
+<div class="mb-3">
+    <a href="/" class="text-decoration-none">&larr; Back to Questions</a>
+</div>
+
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex">
+            <div class="me-3 text-center vote-section">
+                <a href="/vote/question/{{ question.id }}?action=up" class="text-decoration-none fs-4">▲</a>
+                <div class="fw-bold fs-5">{{ question.votes }}</div>
+                <a href="/vote/question/{{ question.id }}?action=down" class="text-decoration-none fs-4">▼</a>
+            </div>
+            <div>
+                <h2 class="card-title">{{ question.question_text }}</h2>
+                <p class="text-muted">
+                    Posted on {{ question.timestamp }}
+                    {% if question.user_id %}
+                    by User #{{ question.user_id }}
+                    {% else %}
+                    by Anonymous
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Answers</h4>
+<div class="mb-4">
+    {% for answer in answers %}
+    <div class="card mb-2">
+        <div class="card-body">
+            <div class="d-flex">
+                <div class="me-3 text-center vote-section">
+                    <a href="/vote/answer/{{ answer.id }}?action=up" class="text-decoration-none">▲</a>
+                    <div class="fw-bold">{{ answer.votes }}</div>
+                    <a href="/vote/answer/{{ answer.id }}?action=down" class="text-decoration-none">▼</a>
+                </div>
+                <div>
+                    <p class="card-text">{{ answer.answer_text }}</p>
+                    <p class="text-muted small mb-0">
+                        {% if answer.user_id %}
+                        User #{{ answer.user_id }}
+                        {% else %}
+                        Anonymous
+                        {% endif %}
+                        at {{ answer.timestamp }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No answers yet.</p>
+    {% endfor %}
+</div>
+
+<div class="card bg-light">
+    <div class="card-body">
+        <h5>Post an Answer</h5>
+        <form action="/answer/{{ question.id }}" method="post">
+            <div class="mb-3">
+                <textarea class="form-control" name="answer" rows="3" required
+                    placeholder="Write your helpful answer here..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Answer</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

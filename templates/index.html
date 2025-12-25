@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block main %}
+<div class="row mb-4">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Ask a Question</h5>
+                <form action="/ask" method="post">
+                    <div class="mb-3">
+                        <textarea class="form-control" name="question" rows="2"
+                            placeholder="What's on your mind? (Anonymous or Logged in)" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Post Question</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Recent Questions</h3>
+    <div class="btn-group">
+        <a href="/?sort=newest"
+            class="btn btn-outline-secondary {% if sort_by == 'newest' %}active{% endif %}">Newest</a>
+        <a href="/?sort=votes" class="btn btn-outline-secondary {% if sort_by == 'votes' %}active{% endif %}">Most
+            Voted</a>
+    </div>
+</div>
+
+{% for question in questions %}
+<div class="card mb-3 question-card">
+    <div class="card-body">
+        <div class="d-flex">
+            <div class="me-3 text-center vote-section">
+                <a href="/vote/question/{{ question.id }}?action=up" class="text-decoration-none">▲</a>
+                <div class="fw-bold">{{ question.votes }}</div>
+                <a href="/vote/question/{{ question.id }}?action=down" class="text-decoration-none">▼</a>
+            </div>
+            <div>
+                <h5 class="card-title"><a href="/question/{{ question.id }}" class="text-decoration-none text-dark">{{
+                        question.question_text }}</a></h5>
+                <p class="card-text text-muted small">
+                    Posted on {{ question.timestamp }}
+                    {% if question.user_id %}
+                    by User #{{ question.user_id }}
+                    {% else %}
+                    by Anonymous
+                    {% endif %}
+                </p>
+                <a href="/question/{{ question.id }}" class="btn btn-sm btn-outline-primary">View & Answer</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<p class="text-center text-muted">No questions yet. Be the first to ask!</p>
+{% endfor %}
+{% endblock %}
